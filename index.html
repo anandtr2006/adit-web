@@ -46,7 +46,7 @@ button:hover{background:#12a0ab}
     for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;progress(Math.min(1,got/total))}
     return new TextDecoder().decode(await new Blob(parts).arrayBuffer())}
   function ask(why){
-    box.innerHTML='<h1>Abhyas · ADIT</h1><p>Connect this browser to your private APFC repository once. Paste the same GitHub token that is in the instructions of your UPSC APFC Exam project (it starts with <b>github_pat_</b>).</p>'+
+    box.innerHTML='<h1>Abhyas · ADIT</h1><p>Connect this browser to your private abhyas-adit repository once. Paste your GitHub token (it starts with <b>github_pat_</b>).</p>'+
       (why?'<p class="err"></p>':'')+'<label for="t">GitHub token</label><input id="t" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><button id="go">Connect and open</button>'+
       '<p class="small">The token is kept only in this browser on this computer. It is never put in this page or on the web. Clearing this site’s data in the browser removes it.</p>';
     if(why)box.querySelector(".err").textContent=why;
